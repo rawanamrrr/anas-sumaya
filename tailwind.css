@@ -1,0 +1,397 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 42% 97%;
+    --foreground: 24 23% 21%;
+    --muted: 32 33% 93%;
+    --muted-foreground: 26 17% 44%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 23% 21%;
+    --border: 31 28% 84%;
+    --input: 31 28% 84%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 23% 21%;
+    --primary: 31 35% 61%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 32 35% 91%;
+    --secondary-foreground: 24 23% 21%;
+    --accent: 32 35% 91%;
+    --accent-foreground: 24 23% 21%;
+    --destructive: 8 60% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 31 35% 61%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-silk text-espresso font-messiri antialiased selection:bg-nude-200 selection:text-espresso;
+  }
+
+  :focus-visible {
+    outline: 2px solid #bfa07a;
+    outline-offset: 4px;
+  }
+}
+
+/* Letter spacing breaks joins between connected Arabic glyphs. */
+html[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+/* Luminous silk drape folds (inspired by the venue's champagne-ivory curtain backdrops). */
+.silk-drape-bg {
+  background-color: #faf7f2;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255, 255, 255, 0.92), transparent 72%),
+    radial-gradient(ellipse 75% 45% at 15% 28%, rgba(230, 214, 198, 0.48), transparent 65%),
+    radial-gradient(ellipse 75% 45% at 85% 32%, rgba(230, 214, 198, 0.44), transparent 65%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(236, 222, 207, 0.55), transparent 70%),
+    repeating-linear-gradient(
+      102deg,
+      rgba(255, 255, 255, 0.45) 0px,
+      rgba(255, 255, 255, 0.45) 48px,
+      rgba(226, 207, 188, 0.16) 96px,
+      rgba(255, 255, 255, 0.45) 144px
+    );
+}
+
+/* Subtle embossed Gulf geometric lattice (nude-on-ivory, ultra delicate). */
+.gulf-lattice-bg {
+  background-color: #f4ece2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23bfa07a' stroke-opacity='0.14' stroke-width='0.8'%3E%3Cpath d='M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Music button: soft champagne pulse ring while the song plays */
+@keyframes music-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.music-pulse {
+  animation: music-pulse 2.8s ease-out infinite;
+}
+
+/* Chandelier candlelight soft flicker */
+@keyframes flame-flicker {
+  0%, 100% {
+    opacity: 0.94;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(1.07);
+  }
+}
+
+.chandelier-flame {
+  animation: flame-flicker 3.4s ease-in-out var(--delay, 0ms) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-pulse,
+  .chandelier-flame {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hero: light ivory plaster, brightest around the chandelier. */
+.hero-plaster {
+  background: radial-gradient(75% 60% at 50% 39%, #f9efe3, #f9efe300), #f3e9dd;
+}
+
+/* Hero fills exactly the visible phone screen. `--u` is one design pixel: the card is drawn 350 wide
+   and 700 tall, then scaled to whichever of the two is tighter (never so small that it can't be read). */
+.hero-fit {
+  --screen: 100vh;
+  --u: clamp(0.78px, min(100vw / 350, var(--screen) / 700), 1.7px);
+  --flower: var(--u);
+  min-height: var(--screen);
+}
+@media (min-width: 640px) {
+  .hero-fit {
+    --flower: calc(var(--u) * 1.45);
+  }
+}
+@supports (height: 100svh) {
+  .hero-fit {
+    --screen: 100svh;
+  }
+}
+
+/* Chandelier: the candles light one after the other when the invitation opens, then flicker softly. */
+.candle {
+  position: absolute;
+  width: 8.5%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.4);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffbe8 0 8%,
+    rgba(255, 206, 120, 0.85) 18%,
+    rgba(250, 190, 110, 0.3) 42%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition:
+    opacity 900ms ease-out var(--delay),
+    transform 900ms ease-out var(--delay);
+}
+.is-lit .candle {
+  opacity: 0.95;
+  transform: translate(-50%, -50%) scale(1);
+  animation: candle-flicker 3.6s ease-in-out calc(var(--delay) + 1s) infinite;
+}
+@keyframes candle-flicker {
+  0%, 100% { opacity: 0.95; }
+  35% { opacity: 0.72; }
+  55% { opacity: 0.9; }
+  75% { opacity: 0.66; }
+}
+/* Once the invitation is open, the lamp sways from its hook: a first push as the cloth leaves, then a slow,
+   small swing. The picture is split at the arms, so the crystals can trail behind without a visible seam. */
+.lamp-body { clip-path: inset(0 0 40% 0); }
+.lamp-crystals { clip-path: inset(60% -5% -5% -5%); transform-origin: 50% 60%; }
+.lamp-sway { transform-origin: 49.4% 0; }
+.is-lit .lamp-sway {
+  will-change: transform;
+  animation: lamp-push 6.6s linear 0.3s both, lamp-sway 3s cubic-bezier(0.37, 0, 0.63, 1) 6.9s infinite alternate;
+}
+.is-lit .lamp-crystals {
+  will-change: transform;
+  animation: crystal-push 6.6s linear 0.65s both, crystal-sway 3s cubic-bezier(0.37, 0, 0.63, 1) 7.25s infinite alternate;
+}
+@keyframes lamp-push {
+  0% { transform: rotate(0); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  20% { transform: rotate(2.6deg); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  58% { transform: rotate(-2.3deg); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  100% { transform: rotate(1.9deg); }
+}
+@keyframes lamp-sway {
+  from { transform: rotate(1.9deg); }
+  to { transform: rotate(-1.9deg); }
+}
+@keyframes crystal-push {
+  0% { transform: skewX(0); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  20% { transform: skewX(-3.2deg); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  58% { transform: skewX(2.7deg); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); }
+  100% { transform: skewX(-2.2deg); }
+}
+@keyframes crystal-sway {
+  from { transform: skewX(-2.2deg); }
+  to { transform: skewX(2.2deg); }
+}
+.glint {
+  position: absolute;
+  width: 7%;
+  aspect-ratio: 1;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3);
+  background:
+    radial-gradient(50% 5% at 50% 50%, #e2a64f, transparent),
+    radial-gradient(5% 50% at 50% 50%, #e2a64f, transparent),
+    radial-gradient(circle, #fffdf4 0 7%, rgb(244 200 122 / 0.75) 14%, transparent 38%);
+}
+.is-lit .glint { animation: glint 7.5s ease-in-out calc(2s + var(--wait)) infinite; }
+@keyframes glint {
+  0%, 16%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  8% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .candle { transition: none; }
+  .is-lit .candle { animation: none; }
+  .is-lit :is(.lamp-sway, .lamp-crystals, .glint) { animation: none; }
+}
+
+/* Location: the palms at the picture's edges melt away instead of being cut straight. */
+.venue-picture {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.2%, #000 98.8%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 1.2%, #000 98.8%, transparent);
+}
+
+/* Notes: frosted glass cards on the silk, with a thin gold edge. */
+.glass-card {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgb(255 250 243 / 0.72), rgb(255 250 243 / 0.35) 55%, rgb(255 250 243 / 0.58));
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  box-shadow: 0 18px 30px -14px rgb(107 69 47 / 0.6), inset 0 0 22px rgb(255 255 255 / 0.6);
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #f0d9b5, #a97b4f 30%, #f5e3c6 52%, #a97b4f 75%, #ecd2aa);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.glass-relief {
+  filter: drop-shadow(0 7px 8px rgb(125 86 61 / 0.35));
+}
+
+/* The silk behind Notes and RSVP. `lvh` keeps it still when the phone's address bar hides. */
+.silk-cloth {
+  height: 100vh;
+  object-position: 60% 50%;
+}
+@supports (height: 100lvh) {
+  .silk-cloth { height: 100lvh; }
+}
+
+/* RSVP: a letter that rises out of the envelope. Everything is measured from the envelope's width, --w. */
+.rsvp-envelope {
+  --w: min(362px, 100vw - 28px);
+  position: relative;
+  width: var(--w);
+  min-height: calc(var(--w) * 0.59);
+  margin: 26px auto 0;
+  padding-bottom: calc(var(--w) * 0.26);
+}
+@media (min-width: 768px) {
+  .rsvp-envelope { --w: 480px; }
+}
+.envelope-front,
+.envelope-closed {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.envelope-back,
+.envelope-front {
+  opacity: 0;
+  transition: opacity 250ms ease-in-out calc(var(--open-ms) - 250ms);
+}
+.is-open .envelope-back,
+.is-open .envelope-front {
+  opacity: 1;
+  transition-delay: 0s;
+}
+/* Cut at the top of the letter, so the opened flap never passes over the title. */
+.envelope-back {
+  position: absolute;
+  inset: 0 -40px -50px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.envelope-back img {
+  position: absolute;
+  bottom: 50px;
+  left: 40px;
+  width: var(--w);
+  max-width: none;
+}
+.envelope-back img,
+.envelope-closed {
+  filter: sepia(0.1) drop-shadow(0 18px 18px rgb(91 57 37 / 0.42));
+}
+.envelope-front {
+  z-index: 2;
+  filter: drop-shadow(0 -4px 5px rgb(107 69 47 / 0.33));
+}
+.envelope-pocket {
+  display: block;
+  width: 100%;
+  filter: sepia(0.1);
+  clip-path: polygon(0% 43.6%, 2% 44.5%, 4.9% 45.8%, 8.1% 47.3%, 11% 49%, 13.4% 50.9%, 15.6% 53%, 17.8% 55.1%, 20% 57.3%, 22.5% 59.5%, 25.1% 61.9%, 27.5% 64%, 29.5% 65.4%, 30.9% 65.9%, 31.9% 65.7%, 32.7% 65.3%, 33.5% 65.2%, 34.4% 65.4%, 35.2% 65.7%, 36.1% 66.1%, 37% 66.6%, 37.9% 67.2%, 38.9% 67.9%, 39.9% 68.6%, 41% 69.3%, 42.2% 69.9%, 43.5% 70.5%, 44.8% 71%, 46% 71.4%, 47.1% 71.7%, 48.1% 71.8%, 49% 71.9%, 50% 71.9%, 51% 71.9%, 51.9% 71.9%, 52.9% 71.7%, 54% 71.4%, 55.2% 71%, 56.5% 70.4%, 57.8% 69.7%, 59% 69%, 60.1% 68.3%, 61.1% 67.5%, 62.1% 66.8%, 63% 66.2%, 63.8% 65.7%, 64.5% 65.4%, 65.2% 65.2%, 66% 65.2%, 66.7% 65.6%, 67.3% 66.3%, 68.1% 66.8%, 69.5% 66.4%, 71.7% 64.6%, 74.4% 61.9%, 77.3% 58.9%, 80% 56.3%, 82.3% 54.2%, 84.5% 52.3%, 86.7% 50.6%, 89% 49%, 91.8% 47.4%, 94.9% 46%, 97.7% 44.8%, 99.6% 43.9%, 100% 100%, 0 100%);
+}
+.envelope-closed {
+  z-index: 3;
+  transition: opacity 300ms ease-in-out calc(var(--open-ms) - 300ms);
+}
+.is-open .envelope-closed {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.envelope-tap {
+  position: absolute;
+  z-index: 4;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--w) * 0.59);
+  -webkit-tap-highlight-color: transparent;
+}
+.is-open .envelope-tap { height: calc(var(--w) * 0.27); }
+.letter-slot {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  visibility: hidden;
+  transition: height var(--open-ms) ease-in-out, visibility 0s linear var(--open-ms);
+}
+.is-open .letter-slot {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.letter {
+  position: relative;
+  margin: 0 calc(var(--w) * 0.05);
+  padding: 8px;
+  background: linear-gradient(170deg, #fffdf9, #f8f0e6);
+  box-shadow: 0 0 12px rgb(91 57 37 / 0.35);
+}
+.letter-edge {
+  border: 1px solid #b58a63;
+  padding: 22px calc(var(--w) * 0.045) calc(var(--w) * 0.27);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rsvp-envelope { --open-ms: 1ms !important; }
+}
+
+/* A light line under the gold makes the divider look stitched onto the silk. */
+.silk-divider {
+  filter: drop-shadow(0 1px 0 rgb(255 250 243 / 0.85)) drop-shadow(0 2px 2px rgb(107 69 47 / 0.25));
+}
+
+/* Closing: the hero's plaster, roses and gate again. */
+.closing {
+  --f: clamp(0.8px, 100vw / 390, 1.35px);
+}
+.closing-scene {
+  background: radial-gradient(75% 60% at 50% 45%, #f9efe3, #f9efe300), #f3e9dd;
+}
+/* Light inside the gate, behind the names. */
+.closing-glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 74%;
+  height: 100%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 55%, #fffcf6, #fffaf200);
+}
