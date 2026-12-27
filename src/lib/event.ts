@@ -1,11 +1,11 @@
 // Everything about the wedding in one place.
 
 export const GROOM = { first: "أنس", family: "الأدهمي" };
-export const BRIDE = { first: "سمية", family: "الحكيم" };
+export const BRIDE = { first: "سمية", family: "الكيم" };
 
 // With diacritics for formal Gulf calligraphy in the hero
 export const GROOM_CALLIGRAPHY = { first: "أَنَس", family: "الأَدْهَمي" };
-export const BRIDE_CALLIGRAPHY = { first: "سُمَيَّة", family: "الحَكيم" };
+export const BRIDE_CALLIGRAPHY = { first: "سُمَيَّة", family: "الكيم" };
 
 export const HOSTS = [
   "سلم محمد سعيد الواعظ",

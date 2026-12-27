@@ -12,15 +12,23 @@ const PAPER = "#ffffff";
 const HEADER = "#faf7f2";
 const CHAMPAGNE = "#bfa07a";
 const LINE = "#e6d6c6";
-const SERIF = "'Traditional Arabic', 'Geeza Pro', Tahoma, Arial, sans-serif";
+// "Traditional Arabic" is left out on purpose: on Windows it draws far smaller than its size says.
+const SERIF = "'Geeza Pro', Tahoma, Arial, sans-serif";
 
+// The wedding is in Oman, so the time is shown as it is there.
 const formatDate = (date) =>
-  `${new Intl.DateTimeFormat("ar-EG", { dateStyle: "long", timeStyle: "short", timeZone: "UTC" }).format(date)} (بتوقيت غرينتش)`;
+  `${new Intl.DateTimeFormat("ar-EG", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Muscat" }).format(date)} (بتوقيت عُمان)`;
 
 const row = (label, valueHtml) => `
   <tr>
     <td style="padding:14px 0;border-bottom:1px solid ${LINE};width:38%;vertical-align:top;font:15px ${SERIF};color:${MUTED};">${label}</td>
     <td style="padding:14px 0;border-bottom:1px solid ${LINE};vertical-align:top;font:16px ${SERIF};color:${ESPRESSO};">${valueHtml}</td>
+  </tr>`;
+
+// The guest's words get the full width; beside a label they would be squeezed on a phone.
+const messageRow = (blockHtml) => `
+  <tr>
+    <td colspan="2" style="padding:14px 0;border-bottom:1px solid ${LINE};font:15px ${SERIF};color:${MUTED};">الرسالة${blockHtml}</td>
   </tr>`;
 
 const dash = `<span style="color:#c9bba7;">—</span>`;
@@ -40,7 +48,7 @@ export const buildRsvpEmail = ({ name, attending, plusOne, message, siteUrl, rec
     : `<span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#f3dcd7;color:#8a3a2e;font:bold 13px ${SERIF};">✕ يعتذر عن الحضور</span>`;
 
   const messageBlock = message
-    ? `<div dir="auto" style="margin-top:6px;padding:14px 16px;background:${NUDE};border-right:3px solid ${CHAMPAGNE};border-radius:4px;font:16px/1.6 ${SERIF};color:${ESPRESSO};">${escapeHtml(message).replace(/\n/g, "<br>")}</div>`
+    ? `<div dir="auto" style="margin-top:10px;padding:14px 16px;background:${NUDE};border-right:3px solid ${CHAMPAGNE};border-radius:4px;font:16px/1.6 ${SERIF};color:${ESPRESSO};">${escapeHtml(message).replace(/\n/g, "<br>")}</div>`
     : dash;
 
   const html = `<!doctype html>
@@ -58,12 +66,12 @@ export const buildRsvpEmail = ({ name, attending, plusOne, message, siteUrl, rec
         </tr>
         <tr>
           <td style="background:${PAPER};border-radius:0 0 14px 14px;padding:28px;">
-            <div dir="auto" style="font:26px ${SERIF};color:${ESPRESSO};">${escapeHtml(name)}</div>
+            <div style="font:24px/1.4 ${SERIF};color:${ESPRESSO};text-align:right;"><span dir="auto">${escapeHtml(name)}</span></div>
             <div style="margin-top:12px;">${badge}</div>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-top:1px solid ${LINE};">
               ${yes ? row("عدد الحضور", guests === 1 ? "شخص واحد" : "شخصان") : ""}
               ${yes ? row("مرافق", plusOne ? "نعم" : "لا") : ""}
-              ${row("الرسالة", messageBlock)}
+              ${message ? messageRow(messageBlock) : row("الرسالة", messageBlock)}
               ${row("وقت الوصول", escapeHtml(when))}
             </table>
           </td>
