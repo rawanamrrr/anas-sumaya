@@ -115,10 +115,7 @@ const validate = (body) => {
   const name = str(body.name, 100);
   if (!name || typeof body.attending !== "boolean") return null;
 
-  const attending = body.attending;
-  const plusOne = attending && body.plusOne === true;
-
-  return { name, attending, plusOne, message: str(body.message, 2000) };
+  return { name, attending: body.attending, message: str(body.message, 2000) };
 };
 
 export const handleRsvp = async (req, res) => {

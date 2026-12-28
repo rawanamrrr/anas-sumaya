@@ -8,8 +8,8 @@ export const GROOM_CALLIGRAPHY = { first: "أَنَس", family: "الأَدْه�
 export const BRIDE_CALLIGRAPHY = { first: "سُمَيَّة", family: "الكيم" };
 
 export const HOSTS = [
-  "سلم محمد سعيد الواعظ",
-  "إسراء وليد العود",
+  "سلم الواعظ",
+  "إسراء العود",
 ] as const;
 
 export const VENUE = "قاعة فندق بوليفارد";

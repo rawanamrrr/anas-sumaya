@@ -87,10 +87,10 @@ export const Hero = () => (
 
       <Line>تـــتـــشـــرف</Line>
 
-      <div className="grid w-full grid-cols-[1fr_auto_1fr] items-end font-amiri" style={text(16.4, 24)}>
-        <Host>سلم محمد سعيد الواعظ</Host>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-end font-amiri" style={{ ...text(16.4, 24), width: u(236) }}>
+        <Host>سلم الواعظ</Host>
         <p className="px-1 text-[1.2em] text-hero-gold">و</p>
-        <Host>إسراء وليد العود</Host>
+        <Host>إسراء العود</Host>
       </div>
 
       <Line>بدعوتكم لحضور حفل زفاف</Line>

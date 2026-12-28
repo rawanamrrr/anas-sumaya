@@ -11,7 +11,6 @@ type Answer = "yes" | "no";
 export type RsvpPayload = {
   name: string;
   attending: boolean;
-  plusOne: boolean;
   message: string;
 };
 
@@ -64,7 +63,6 @@ export const Rsvp = () => {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [attending, setAttending] = useState<Answer>("yes");
-  const [plusOne, setPlusOne] = useState<Answer>("no");
   const [message, setMessage] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState("");
@@ -98,7 +96,6 @@ export const Rsvp = () => {
       await sendRsvp({
         name: name.trim(),
         attending: coming,
-        plusOne: coming && plusOne === "yes",
         message: message.trim(),
         website: honeypot,
       });
@@ -174,20 +171,6 @@ export const Rsvp = () => {
                       </RadioOption>
                     </div>
                   </fieldset>
-
-                  {coming && (
-                    <fieldset className="mt-[18px]">
-                      <legend className={labelClass}>هل سيرافقكم أحد؟</legend>
-                      <div className="grid grid-cols-2 gap-2.5">
-                        <RadioOption name="plusOne" value="yes" checked={plusOne === "yes"} onChange={() => setPlusOne("yes")}>
-                          مرافق واحد
-                        </RadioOption>
-                        <RadioOption name="plusOne" value="no" checked={plusOne === "no"} onChange={() => setPlusOne("no")}>
-                          بمفردي
-                        </RadioOption>
-                      </div>
-                    </fieldset>
-                  )}
 
                   <label htmlFor="rsvp-message" className={`${labelClass} mt-[18px]`}>
                     رسالة للعروسين

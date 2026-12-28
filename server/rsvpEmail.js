@@ -33,14 +33,13 @@ const messageRow = (blockHtml) => `
 
 const dash = `<span style="color:#c9bba7;">—</span>`;
 
-export const buildRsvpEmail = ({ name, attending, plusOne, message, siteUrl, receivedAt = new Date() }) => {
+export const buildRsvpEmail = ({ name, attending, message, siteUrl, receivedAt = new Date() }) => {
   const yes = attending === true;
-  const guests = yes ? 1 + (plusOne ? 1 : 0) : 0;
   const when = formatDate(receivedAt);
 
   const subjectName = name.replace(/\s+/g, " ");
   const subject = yes
-    ? `تأكيد حضور: ${subjectName}${guests > 1 ? " مع مرافق" : ""}`
+    ? `تأكيد حضور: ${subjectName}`
     : `اعتذار عن الحضور: ${subjectName}`;
 
   const badge = yes
@@ -69,8 +68,6 @@ export const buildRsvpEmail = ({ name, attending, plusOne, message, siteUrl, rec
             <div style="font:24px/1.4 ${SERIF};color:${ESPRESSO};text-align:right;"><span dir="auto">${escapeHtml(name)}</span></div>
             <div style="margin-top:12px;">${badge}</div>
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;border-top:1px solid ${LINE};">
-              ${yes ? row("عدد الحضور", guests === 1 ? "شخص واحد" : "شخصان") : ""}
-              ${yes ? row("مرافق", plusOne ? "نعم" : "لا") : ""}
               ${message ? messageRow(messageBlock) : row("الرسالة", messageBlock)}
               ${row("وقت الوصول", escapeHtml(when))}
             </table>
@@ -92,7 +89,6 @@ export const buildRsvpEmail = ({ name, attending, plusOne, message, siteUrl, rec
     "",
     `الاسم: ${name}`,
     `الحضور: ${yes ? "سيحضر" : "يعتذر"}`,
-    ...(yes ? [`عدد الحضور: ${guests}`, `مرافق: ${plusOne ? "نعم" : "لا"}`] : []),
     `الرسالة: ${message || "-"}`,
     `وقت الوصول: ${when}`,
     ...(siteUrl ? ["", siteUrl] : []),
